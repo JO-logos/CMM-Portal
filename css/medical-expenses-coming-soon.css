@@ -1,0 +1,108 @@
+.cmm-page--medical-expenses-coming-soon .cmm-expenses-submission {
+  container: cmm-expenses-submission / inline-size;
+  padding: 0;
+}
+
+.cmm-page--medical-expenses-coming-soon .cmm-expenses-submission__heading {
+  display: flex;
+  align-items: center;
+  gap: var(--cmm-space-3);
+  padding: var(--cmm-space-4);
+  border-block-end: 1px solid var(--cmm-color-border);
+  border-start-start-radius: inherit;
+  border-start-end-radius: inherit;
+  color: var(--cmm-color-error);
+  background: var(--cmm-color-surface-subtle);
+  background: color-mix(in srgb, var(--cmm-color-error) 7%, var(--cmm-color-surface));
+}
+
+.cmm-page--medical-expenses-coming-soon .cmm-expenses-submission__heading h2 {
+  margin: 0;
+  font-size: var(--cmm-font-size-lg);
+  line-height: var(--cmm-line-height-tight);
+}
+
+.cmm-page--medical-expenses-coming-soon .cmm-expenses-submission__heading span {
+  display: block;
+  margin-block-start: var(--cmm-space-1);
+  font-size: var(--cmm-font-size-base);
+  font-weight: var(--cmm-font-weight-medium);
+}
+
+.cmm-page--medical-expenses-coming-soon .cmm-expenses-submission__heading .cmm-expenses-submission__megaphone {
+  inline-size: var(--cmm-space-7);
+  block-size: var(--cmm-space-7);
+}
+
+.cmm-page--medical-expenses-coming-soon .cmm-expenses-submission__languages {
+  display: grid;
+}
+
+.cmm-page--medical-expenses-coming-soon .cmm-expenses-submission__language {
+  min-inline-size: 0;
+  padding: var(--cmm-space-4);
+}
+
+.cmm-page--medical-expenses-coming-soon .cmm-expenses-submission__language + .cmm-expenses-submission__language {
+  border-block-start: 1px solid var(--cmm-color-border);
+}
+
+.cmm-page--medical-expenses-coming-soon .cmm-expenses-submission__language p {
+  margin: 0 0 var(--cmm-space-4);
+}
+
+.cmm-page--medical-expenses-coming-soon .cmm-expenses-submission__contacts {
+  display: grid;
+  gap: var(--cmm-space-3);
+  margin: 0;
+}
+
+.cmm-page--medical-expenses-coming-soon .cmm-expenses-submission__contacts > div {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  align-items: start;
+  gap: var(--cmm-space-1) var(--cmm-space-2);
+}
+
+.cmm-page--medical-expenses-coming-soon .cmm-expenses-submission__contacts dt {
+  display: flex;
+  align-items: center;
+  gap: var(--cmm-space-2);
+  color: var(--cmm-color-brand-700);
+  font-weight: var(--cmm-font-weight-bold);
+}
+
+.cmm-page--medical-expenses-coming-soon .cmm-expenses-submission__contacts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.cmm-page--medical-expenses-coming-soon .cmm-expenses-submission__contacts .cmm-text-link {
+  display: inline;
+}
+
+.cmm-page--medical-expenses-coming-soon .cmm-expenses-submission__contacts a[href^="tel:"] {
+  text-decoration: none;
+}
+
+@container cmm-expenses-submission (max-width: 24rem) {
+  .cmm-page--medical-expenses-coming-soon .cmm-expenses-submission__heading h2 {
+    font-size: var(--cmm-font-size-base);
+  }
+}
+
+@container cmm-expenses-submission (min-width: 48rem) {
+  .cmm-page--medical-expenses-coming-soon .cmm-expenses-submission__languages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cmm-page--medical-expenses-coming-soon .cmm-expenses-submission__heading,
+  .cmm-page--medical-expenses-coming-soon .cmm-expenses-submission__language {
+    padding: var(--cmm-space-5);
+  }
+
+  .cmm-page--medical-expenses-coming-soon .cmm-expenses-submission__language + .cmm-expenses-submission__language {
+    border-block-start: 0;
+    border-inline-start: 1px solid var(--cmm-color-border);
+  }
+}

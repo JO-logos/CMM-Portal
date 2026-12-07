@@ -74,6 +74,15 @@ PAGES = (
         active_navigation="medical-expenses",
     ),
     PageConfig(
+        output_name="medical-expenses-coming-soon.html",
+        source_name="medical-expenses-coming-soon.html",
+        title="CMM Member Portal — My Medical Expenses",
+        description="Medical expense submission information.",
+        label="Medical Expenses",
+        body_class="cmm-app-shell",
+        active_navigation="medical-expenses",
+    ),
+    PageConfig(
         output_name="medical-expenses-add.html",
         source_name="medical-expenses-add.html",
         title="CMM Member Portal — Add Medical Expense",
@@ -184,6 +193,16 @@ def render_page(
         "ACTIVE_GIFT_REMINDERS_ARIA": ' aria-current="page"' if page.active_navigation == "gift-reminders" else "",
     }
     sidebar = replace_tokens(partials["SIDEBAR"], navigation_values)
+    footer = partials["PORTAL_FOOTER"]
+    if page.output_name == "medical-expenses-coming-soon.html":
+        sidebar = sidebar.replace('href="medical-expenses.html"', f'href="{page.output_name}"')
+        footer = re.sub(r'^ *<li><a [^>]*href="medical-expenses-add\.html"[^>]*>[^<]*</a></li>\n',
+                        "", footer, flags=re.MULTILINE)
+        shell = shell.replace(
+            '    <link rel="stylesheet" href="../css/pages.css">\n',
+            '    <link rel="stylesheet" href="../css/pages.css">\n'
+            '    <link rel="stylesheet" href="../css/medical-expenses-coming-soon.css">\n',
+        )
     mobile_navigation = replace_tokens(
         partials["MOBILE_NAVIGATION"],
         {"PAGE_LABEL": page.label},
@@ -199,7 +218,7 @@ def render_page(
             "UTILITY_HEADER": partials["UTILITY_HEADER"],
             "MOBILE_NAVIGATION": mobile_navigation,
             "PAGE_CONTENT": page_content,
-            "PORTAL_FOOTER": partials["PORTAL_FOOTER"],
+            "PORTAL_FOOTER": footer,
         },
     )
     ensure_output_policy(html, page.output_name)
